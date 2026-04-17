@@ -1,0 +1,18 @@
+.xml-preview {
+    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    white-space: pre;
+    max-height: 55vh;
+    min-height: 10rem;
+    background: #f4f6f9;
+    color: #16325c;
+    border-radius: 0.25rem;
+    tab-size: 4;
+}
+
+.xml-preview_destructive {
+    background: #fdf4f4;
+    color: #8e030f;
+    border: 1px solid #f4c7c3;
+}

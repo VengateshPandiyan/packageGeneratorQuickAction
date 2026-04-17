@@ -1,0 +1,89 @@
+<template>
+    <lightning-quick-action-panel header="User Story package.xml">
+        <div class="slds-p-around_x-small">
+            <template lwc:if={loading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Building package.xml" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <template lwc:if={loaded}>
+                <lightning-tabset variant="scoped">
+                    <lightning-tab label="package.xml" value="package">
+                        <template lwc:if={hasPackageXml}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                <span class="slds-text-body_small slds-text-color_weak">{packageStatsLabel}</span>
+                                <div>
+                                    <lightning-button
+                                        class="slds-m-right_x-small"
+                                        label="Download"
+                                        icon-name="utility:download"
+                                        icon-position="left"
+                                        onclick={handleDownloadPackage}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Copy"
+                                        icon-name="utility:copy"
+                                        icon-position="left"
+                                        onclick={handleCopyPackage}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <pre class="xml-preview slds-box slds-box_x-small slds-scrollable">{packageXml}</pre>
+                        </template>
+                        <template lwc:if={packageEmpty}>
+                            <div class="slds-p-vertical_medium slds-text-align_center slds-text-color_weak">
+                                No deployable metadata (Add / RetrieveOnly) on this User Story.
+                            </div>
+                        </template>
+                    </lightning-tab>
+
+                    <lightning-tab label={destructiveTabLabel} value="destructive">
+                        <template lwc:if={hasDestructiveXml}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                <span class="slds-text-body_small slds-text-color_weak">{destructiveStatsLabel}</span>
+                                <div>
+                                    <lightning-button
+                                        class="slds-m-right_x-small"
+                                        label="Download"
+                                        icon-name="utility:download"
+                                        icon-position="left"
+                                        onclick={handleDownloadDestructive}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        variant="destructive"
+                                        label="Copy"
+                                        icon-name="utility:copy"
+                                        icon-position="left"
+                                        onclick={handleCopyDestructive}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <div class="slds-text-body_small slds-text-color_weak slds-m-bottom_xx-small">
+                                Save this as <strong>destructiveChanges.xml</strong> (or <strong>destructiveChangesPre.xml</strong> / <strong>destructiveChangesPost.xml</strong>) alongside your <code>package.xml</code>.
+                            </div>
+                            <pre class="xml-preview xml-preview_destructive slds-box slds-box_x-small slds-scrollable">{destructiveXml}</pre>
+                        </template>
+                        <template lwc:if={destructiveEmpty}>
+                            <div class="slds-p-vertical_medium slds-text-align_center slds-text-color_weak">
+                                No destructive (Delete / Remove) items on this User Story.
+                            </div>
+                        </template>
+                    </lightning-tab>
+                </lightning-tabset>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Close" onclick={handleClose}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>
